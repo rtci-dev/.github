@@ -1,6 +1,15 @@
-# RTCI — High-Assurance Real-Time Infrastructure in Pure Rust
+<p align="center">
+  <img src="https://raw.githubusercontent.com/rtci-dev/.github/main/profile/rtci-logo.png" alt="RTCI" width="110" style="border-radius:22px" />
+</p>
 
-> **Built by [Brainwires](https://github.com/Brainwires)** · [rtci.dev](https://rtci.dev) · [cloud.rtci.dev](https://cloud.rtci.dev) · [reachmy.dev](https://reachmy.dev)
+<h1 align="center">RTCI — High-Assurance Real-Time Infrastructure in Pure Rust</h1>
+
+<p align="center">
+  <strong>Built by <a href="https://github.com/Brainwires">Brainwires</a></strong> &middot;
+  <a href="https://rtci.dev">rtci.dev</a> &middot;
+  <a href="https://cloud.rtci.dev">cloud.rtci.dev</a> &middot;
+  <a href="https://reachmy.dev">reachmy.dev</a>
+</p>
 
 RTCI is a sans-I/O, memory-safe, pure-Rust WebRTC & real-time communications ecosystem engineered for **ultra-low latency**, **formal verification**, and **post-quantum compliance**.
 
