@@ -18,8 +18,8 @@ RTCI is a sans-I/O, memory-safe, pure-Rust WebRTC & real-time communications eco
 
 | Repository | What It Is |
 | :--- | :--- |
-| [**`rtci`**](https://github.com/rtci-dev/rtci) | 31-crate sans-I/O pure-Rust WebRTC stack (`1.3`, MIT / Apache-2.0) — ICE, DTLS 1.2/1.3, SRTP/SFrame, SCTP, TURN, native `turns:` TLS, Linux eBPF XDP TURN offload, SFU, WHIP/WHEP, mDNS, CNSA 2.0 (`ML-KEM-1024` + `ML-DSA-87`), optional FIPS 140-3 (`aws-lc-fips`), and 125 Lean 4 formal proofs. |
-| [**`rtci-access`**](https://github.com/rtci-dev/rtci-access) | Self-hostable, end-to-end encrypted remote desktop, KVM-over-IP & remote terminal (WebRTC, zero-install browser viewer, hardware H.264, `rmdd` daemon). Powers [reachmy.dev](https://reachmy.dev). |
+| [**`rtci`**](https://github.com/rtci-dev/rtci) | 31-crate sans-I/O pure-Rust WebRTC stack (`1.3`, MIT / Apache-2.0) — ICE, DTLS 1.2/1.3, SRTP/SFrame, SCTP, TURN, native `turns:` TLS, Linux eBPF XDP TURN offload, SFU, WHIP/WHEP, mDNS, CNSA 2.0 (`ML-KEM-1024` + `ML-DSA-87`), optional FIPS 140-3 (`aws-lc-fips`), and 141 Lean 4 formal proofs. |
+| [**`rtci-access`**](https://github.com/rtci-dev/rtci-access) | Self-hostable, end-to-end encrypted remote desktop, KVM-over-IP & remote terminal for **macOS, Linux & Windows** (WebRTC, zero-install browser viewer, hardware H.264, `rmdd` daemon). Powers [reachmy.dev](https://reachmy.dev). |
 | [**`rtci-live`**](https://github.com/rtci-dev/rtci-live) | Ultra-low-latency WHIP/WHEP live broadcasting, WebM/fMP4 recording, server-authoritative moderated chat, and SFrame-authenticated P2P Swarm CDN (`rtci-swarm`). |
 | [**`rtci-chat`**](https://github.com/rtci-dev/rtci-chat) | Decentralized, censorship-resistant post-quantum end-to-end encrypted voice, video, and messaging ([parol.social](https://parol.social)). |
 | [**`rtci-host`**](https://github.com/rtci-dev/rtci-host) | Async host I/O runtime, socket drivers, and media integration layer for `rtci`. |
@@ -35,11 +35,23 @@ RTCI is a sans-I/O, memory-safe, pure-Rust WebRTC & real-time communications eco
   - `stun:turn-us.rtci.dev:3478` (Kansas City, USA)
   - `stun:turn-eu.rtci.dev:3478` (Helsinki, Finland)
 
+### Commercial Support, Custom Integrations & Consulting
+
+Need help replacing `libwebrtc`, deploying a CNSA 2.0 / FIPS 140-3 WebRTC pipeline, standing up a Bring-Your-Own-Cloud (BYOC) TURN/SFU edge, or embedding white-label browser KVM inside your product?
+
+Work directly with the author (**[Joshua Guyette](https://joshguyette.com)** · **[Brainwires](https://brainwires.net)**):
+
+- **Paid Integration & Architecture Sprints** — fixed-scope Rust / WebRTC / FFI / eBPF integration and performance tuning.
+- **Commercial Support Retainers** — direct author access, priority fixes, and upgrade guidance for teams shipping `rtci` in production.
+- **BYOC Edge & White-Label OEM KVM** — turnkey deployment of `rtci-edge` or ReachMyDevice inside your own VPC or customer portal.
+- **Contact:** [josh@brainwires.net](mailto:josh@brainwires.net?subject=RTCI%20Commercial%20Support%20%2F%20Consulting)
+
 ---
 
 <p align="center">
   <a href="https://brainwires.net">brainwires.net</a> &middot;
+  <a href="https://joshguyette.com">joshguyette.com</a> &middot;
   <a href="https://github.com/Brainwires">github.com/Brainwires</a> &middot;
   <a href="https://youtube.com/@BrainwiresCortex">YouTube @BrainwiresCortex</a> &middot;
-  <a href="mailto:support@brainwires.net">support@brainwires.net</a>
+  <a href="mailto:josh@brainwires.net">josh@brainwires.net</a>
 </p>
