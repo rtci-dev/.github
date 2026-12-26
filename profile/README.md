@@ -6,6 +6,7 @@
 
 <p align="center">
   <strong>Built by <a href="https://brainwires.net">Brainwires</a></strong> (<a href="https://github.com/Brainwires">github.com/Brainwires</a>) &middot;
+  <a href="https://github.com/sponsors/Brainwires"><strong>Sponsor</strong></a> &middot;
   <a href="https://rtci.dev">rtci.dev</a> &middot;
   <a href="https://cloud.rtci.dev">cloud.rtci.dev</a> &middot;
   <a href="https://reachmy.dev">reachmy.dev</a> &middot;
@@ -35,6 +36,15 @@ RTCI is a sans-I/O, memory-safe, pure-Rust WebRTC & real-time communications eco
   - `stun:turn-us.rtci.dev:3478` (Kansas City, USA)
   - `stun:turn-eu.rtci.dev:3478` (Helsinki, Finland)
 
+### Support Open-Source RTCI — Keep the Lights On
+
+RTCI is built and maintained independently — no VC funding, no paywalled core, and free public US & EU STUN servers running 24/7 alongside continuous multi-browser interop, fuzzing, and Lean 4 verification.
+
+If `rtci`, `rtci-access`, or our public STUN infrastructure saves you time or powers something you ship, **sponsoring even a small monthly amount directly helps keep the lights on** (servers, CI, signing certificates, and ongoing open-source maintenance):
+
+- **[Sponsor on GitHub](https://github.com/sponsors/Brainwires)** — one-time or monthly sponsorships for individuals and teams.
+- **Fund it through usage** — subscribe to [RTCI Cloud](https://cloud.rtci.dev) or [ReachMyDevice](https://reachmy.dev); commercial revenue goes straight back into open-source `rtci`.
+
 ### Commercial Support, Custom Integrations & Consulting
 
 Need help replacing `libwebrtc`, deploying a CNSA 2.0 / FIPS 140-3 WebRTC pipeline, standing up a Bring-Your-Own-Cloud (BYOC) TURN/SFU edge, or embedding white-label browser KVM inside your product?
@@ -49,6 +59,7 @@ Work directly with the author (**[Joshua Guyette](https://joshguyette.com)** · 
 ---
 
 <p align="center">
+  <a href="https://github.com/sponsors/Brainwires"><strong>Sponsor on GitHub</strong></a> &middot;
   <a href="https://brainwires.net">brainwires.net</a> &middot;
   <a href="https://joshguyette.com">joshguyette.com</a> &middot;
   <a href="https://github.com/Brainwires">github.com/Brainwires</a> &middot;
