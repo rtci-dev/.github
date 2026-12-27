@@ -5,40 +5,137 @@
 <h1 align="center">RTCI — High-Assurance Real-Time Infrastructure in Pure Rust</h1>
 
 <p align="center">
-  <strong>Built by <a href="https://brainwires.net">Brainwires</a></strong> (<a href="https://github.com/Brainwires">github.com/Brainwires</a>) &middot;
-  <a href="https://github.com/sponsors/Brainwires"><strong>Sponsor</strong></a> &middot;
-  <a href="https://rtci.dev">rtci.dev</a> &middot;
-  <a href="https://cloud.rtci.dev">cloud.rtci.dev</a> &middot;
-  <a href="https://reachmy.dev">reachmy.dev</a> &middot;
-  <a href="https://parol.social">parol.social</a>
+  <a href="https://crates.io/crates/rtci"><img alt="crates.io" src="https://img.shields.io/crates/v/rtci?color=f2a65a&label=rtci" /></a>
+  <a href="https://rtci.dev/docs/formal-verification"><img alt="Lean 4 Proofs" src="https://img.shields.io/badge/Lean%204-193%20theorems%20%C2%B7%200%20sorry-6cc4d9" /></a>
+  <a href="https://rtci.dev/docs/security"><img alt="Fuzz Targets" src="https://img.shields.io/badge/fuzz%20targets-184%20(21%20crates)-4c8bf5" /></a>
+  <a href="https://rtci.dev/docs/security"><img alt="ASan+LSan" src="https://img.shields.io/badge/ASan%2BLSan-30%2F30%20crates-2ea44f" /></a>
+  <a href="https://rtci.dev/docs/benchmarks"><img alt="DataChannel" src="https://img.shields.io/badge/DataChannel-4.78%20Gbps%20(%231)-f2a65a" /></a>
+  <a href="https://rtci.dev"><img alt="Docs" src="https://img.shields.io/badge/docs-rtci.dev-6cc4d9" /></a>
+  <img alt="License" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-lightgrey" />
 </p>
 
-RTCI is a sans-I/O, memory-safe, pure-Rust WebRTC & real-time communications ecosystem engineered for **ultra-low latency**, **formal verification**, and **post-quantum compliance**.
+<p align="center">
+  <strong>Built by <a href="https://brainwires.net">Brainwires</a></strong> (<a href="https://github.com/Brainwires">github.com/Brainwires</a>) &middot;
+  <a href="https://github.com/sponsors/Brainwires"><strong>Sponsor</strong></a> &middot;
+  <a href="https://rtci.dev"><strong>rtci.dev</strong></a> &middot;
+  <a href="https://rtci.dev/playground"><strong>Live Playground</strong></a> &middot;
+  <a href="https://cloud.rtci.dev"><strong>cloud.rtci.dev</strong></a> &middot;
+  <a href="https://reachmy.dev"><strong>reachmy.dev</strong></a> &middot;
+  <a href="https://parol.social"><strong>parol.social</strong></a>
+</p>
+
+**RTCI** is a sans-I/O, memory-safe, pure-Rust WebRTC & real-time communications ecosystem engineered for **#1 measured throughput & tail latency**, **machine-checked formal verification**, and **post-quantum CNSA 2.0 / FIPS 140-3 readiness** — with zero ambient clocks, zero OpenSSL, and `24/31` `#![forbid(unsafe_code)]` library crates.
+
+---
+
+### Architecture & Ecosystem Flow
+
+```mermaid
+flowchart LR
+  subgraph Apps["Production Apps & Browser Engines"]
+    A1["rtci-access / reachmy.dev\n4:4:4 · 10-bit HDR10 · KVM"]
+    A2["chromium-rtci\nSandboxed Chromium 162\nDTLS 1.3 + ML-KEM · 0.50ms RTT"]
+    A3["rtci-live & rtci-chat\nWHIP/WHEP · E2EE Calls"]
+    A4["Polyglot Apps\nPython · Swift · Bun · Deno · C99"]
+  end
+
+  subgraph Runtimes["Host Runtimes & Multi-Language FFI"]
+    R1["rtci-stream-driver\nTokio · smol · mio ShardPool"]
+    R2["rtci-host v0.11\nSocket & Timer Host"]
+    R3["rtci-ffi v0.7 & rtci-c\n5-Platform Prebuilt FFI"]
+  end
+
+  subgraph Core["rtci v1.5.2 — Pure Sans-I/O WebRTC Core (31 Crates)"]
+    C1["Transport Core\nICE · STUN · TURN · DTLS 1.3 PQ\nSRTP · SFrame · SCTP · SDP/SIP"]
+    C2["Edge Servers & Simulation\nrtci-sfu (Dynacast/SVC/Federation)\nrtci-turn (turns:5349) · rtci-whip · rtci-simnet"]
+    C3["Media, Broadcast & Fabric\nrtci-video (P010/I444) · rtci-audio (Opus/AEC3)\nrtci-record (LL-HLS) · rtci-ingest · rtci-moq · rtci-terminal"]
+  end
+
+  subgraph Kernel["Linux Kernel Fast Path"]
+    K1["rtci-turn-ebpf (XDP / TC)\n4.82 Gbps @ 0% Userspace CPU\nIPv4 & IPv6 RFC 1624 Checksums"]
+  end
+
+  Apps --> Runtimes --> Core
+  C2 --> Kernel
+```
+
+### Sans-I/O Loop & Defense-in-Depth Verification
+
+```mermaid
+flowchart TB
+  subgraph Loop["Deterministic Sans-I/O Execution"]
+    IN["Your Socket & Clock\nUDP/TCP/TLS · Instant"] -->|handle_read / handle_timeout| ENG["rtci State Machine\nICE → DTLS 1.3 PQ → SRTP / SCTP"]
+    ENG -->|poll_write / poll_read / poll_event| OUT["Encrypted Datagrams\nFrames · FlightRecorder · getStats()"]
+  end
+
+  subgraph Verify["5-Layer Continuous Assurance (CI Gate)"]
+    V1["1. Type Safety\n24/31 forbid(unsafe_code)\nData-carrying enum typestates"] --> V2["2. Lean 4 Formal Proofs\n17/17 modules · 193 theorems\n0 sorry · 0 custom axioms"]
+    V2 --> V3["3. rtci-oracle Differential CI\n150,000+ randomized ops\n12 crates + live PC trace monitor"]
+    V3 --> V4["4. Fuzzing & Sanitizers\n184 libFuzzer targets (21 crates)\n30/30 ASan+LSan · TSan · Miri · 17 Kani"]
+    V4 --> V5["5. Interop & Key-Residue Gate\n9,166 tests · 6 real browsers\n6 independent stacks · 3 external SFUs"]
+  end
+```
+
+---
+
+### Quickstart in 10 Seconds
+
+```sh
+# Add the core sans-I/O WebRTC engine to any Rust project
+cargo add rtci@1.5.2
+
+# Run the built-in NAT classifier, TURN/mobility probe, SDP inspector & PQ benchmark CLI
+cargo install --git https://github.com/rtci-dev/rtci --tag v1.5.2 --example rtci-cli && rtci-cli doctor
+
+# Or drop-in replace coturn in one container (native turns:5349 TLS 1.3 hot-reload, zero OpenSSL)
+docker run -d --network host ghcr.io/rtci-dev/rtci-turn:latest --realm turn.example.com --use-auth-secret --static-auth-secret "$TURN_SECRET"
+```
+
+---
+
+### Measured Highlights ([Full Reproducible Benchmarks →](https://rtci.dev/docs/benchmarks))
+
+| Workload | `rtci` Result | Baseline Comparison |
+| :--- | :--- | :--- |
+| **DataChannel throughput (64 KiB / 10-ch)** | **4.78 Gbit/s** / **5.32 Gbit/s** | **#1 of 7 WebRTC stacks** (`str0m`, `webrtc-rs`, `rustrtc`, `Pion`, `libdatachannel`) |
+| **Idle memory footprint (5,000 pairs)** | **27.1 KiB / peer** | Lowest RSS of all 7 stacks; **~38× lower per-PC RSS growth** inside Chromium |
+| **Post-quantum handshake (`X25519MLKEM768`)** | **1.53 ms p50** (`0.50 ms` DC RTT in Chromium) | DTLS 1.3 + ML-KEM default; verified against Chromium & Firefox |
+| **TURN relay (`rtci-turn` & `rtci-turn-ebpf`)** | **1,622 Mbit/s** userspace · **4.82 Gbit/s** XDP | **+37% faster** & **10.1× less RAM** than `coturn`; 0% userspace CPU in XDP |
+| **Live SFU (`rtci-sfu` `ShardSfuHost`)** | **1.16 ms p99** · **33.5 MiB RSS** | Beats C++ `mediasoup` & Go `LiveKit` in same-host 3-way SFU benchmarks |
+| **Formal & security assurance** | **193 Lean 4 theorems** · **184 fuzzers** · **9,166 tests** | **17/17** modules in `rtci-oracle` · **30/30** ASan+LSan · [Audit Packet `#114`](https://rtci.dev/docs/security) |
+
+---
 
 ### Core Repositories
 
-| Repository | What It Is |
-| :--- | :--- |
-| [**`rtci`**](https://github.com/rtci-dev/rtci) | 31-crate sans-I/O pure-Rust WebRTC stack (`1.3`, MIT / Apache-2.0) — ICE, DTLS 1.2/1.3, SRTP/SFrame, SCTP, TURN, native `turns:` TLS, Linux eBPF XDP TURN offload, SFU, WHIP/WHEP, mDNS, CNSA 2.0 (`ML-KEM-1024` + `ML-DSA-87`), optional FIPS 140-3 (`aws-lc-fips`), and 141 Lean 4 formal proofs. |
-| [**`rtci-access`**](https://github.com/rtci-dev/rtci-access) | Self-hostable, end-to-end encrypted remote desktop, KVM-over-IP & remote terminal for **macOS, Linux & Windows** (WebRTC, zero-install browser viewer, hardware H.264, `rmdd` daemon). Powers [reachmy.dev](https://reachmy.dev). |
-| [**`rtci-live`**](https://github.com/rtci-dev/rtci-live) | Ultra-low-latency WHIP/WHEP live broadcasting, WebM/fMP4 recording, server-authoritative moderated chat, and SFrame-authenticated P2P Swarm CDN (`rtci-swarm`). |
-| [**`rtci-chat`**](https://github.com/rtci-dev/rtci-chat) | Decentralized, censorship-resistant post-quantum end-to-end encrypted voice, video, and messaging ([parol.social](https://parol.social)). |
-| [**`rtci-host`**](https://github.com/rtci-dev/rtci-host) | Async host I/O runtime, socket drivers, and media integration layer for `rtci`. |
-| [**`rtci-ffi`**](https://github.com/rtci-dev/rtci-ffi) | C11 / C++17 / JS FFI bindings to embed `rtci` without shipping 200 MB of `libwebrtc`. |
-| [**`rtci-ring`**](https://github.com/rtci-dev/rtci-ring) | Memory-zeroizing `ring` fork erasing RSA private values before memory is freed. |
-| [**`rtci-chrome-ext`**](https://github.com/rtci-dev/rtci-chrome-ext) · [**`chromium-rtci`**](https://github.com/rtci-dev/chromium-rtci) | *(Experimental)* Chrome MV3 extension and Chromium patch-overlay swapping `libwebrtc` for native `rtci` with head-to-head benchmarks. |
+| Repository | Version | What It Is |
+| :--- | :--- | :--- |
+| [**`rtci`**](https://github.com/rtci-dev/rtci) | `v1.5.2` | 31-crate sans-I/O pure-Rust WebRTC & real-time stack (MIT / Apache-2.0) — ICE, continuous renomination, DTLS 1.2/1.3 + ML-KEM PQ, SRTP/SFrame/Cryptex, SCTP, TURN/TURNS + RFC 8016 mobility, IPv4/IPv6 eBPF XDP offload, SFU + multi-region federation, WHIP/WHEP, 10-bit HDR10 & 4:4:4 video, SIP/SDES/Voice AI, LL-HLS + PCI-DSS recording, SRT/RTMP/RTSP, `#![no_std]` MoQ, `FlightRecorder`, `rtci-terminal`, `rtci-cli`, and **193 Lean 4 proofs**. |
+| [**`rtci-access`**](https://github.com/rtci-dev/rtci-access) | `v0.14.0` | Self-hostable, end-to-end encrypted remote desktop, KVM-over-IP & remote terminal for **macOS, Linux & Windows** (4:4:4 Sharp Text, 10-bit HDR10, 1-click virtual displays, scrubbed `FlightRecorder` diagnostics, signed 5-platform releases). Powers [reachmy.dev](https://reachmy.dev). |
+| [**`chromium-rtci`**](https://github.com/rtci-dev/chromium-rtci) | `v162.0.8225.0-rtci.3` | Brave-style Chromium 162 patch overlay & signed macOS demo browser swapping C++ `libwebrtc` inside the real OS Seatbelt sandbox for pure-Rust `rtci` (DTLS 1.3 + `X25519MLKEM768`, 0.50 ms RTT). |
+| [**`rtci-host`**](https://github.com/rtci-dev/rtci-host) | `v0.11.0` | Async Tokio host I/O runtime, socket drivers, and media integration layer for browser embedders and JS runtimes. |
+| [**`rtci-ffi`**](https://github.com/rtci-dev/rtci-ffi) | `v0.7.0` | Prebuilt 5-platform FFI library (`linux-x64/arm64`, `macos-arm64/x64`, `windows-x64`) with Python (`asyncio`), Swift, Bun/Node.js, Deno, and C99 bindings. |
+| [**`rtci-chrome-ext`**](https://github.com/rtci-dev/rtci-chrome-ext) | `v0.3.0` | Chrome MV3 extension + native WebSocket bridge bringing `rtci` WebRTC into stock Chrome with head-to-head benchmarks. |
+| [**`rtci-site`**](https://github.com/rtci-dev/rtci-site) | Live | Source for [**rtci.dev**](https://rtci.dev) — interactive docs, `⌘K` search, live Cone/Symmetric NAT & TURN Playground, API explorer, and LLM-ready Markdown twins. |
+| [**`rtci-live`**](https://github.com/rtci-dev/rtci-live) | Active | Ultra-low-latency WHIP/WHEP live broadcasting, WebM/fMP4 recording, moderated chat, and SFrame-authenticated P2P Swarm CDN. |
+| [**`rtci-chat`**](https://github.com/rtci-dev/rtci-chat) | Active | Decentralized, censorship-resistant post-quantum end-to-end encrypted voice, video, and messaging ([parol.social](https://parol.social)). |
+| [**`rtci-ring`**](https://github.com/rtci-dev/rtci-ring) | Published | Memory-zeroizing `ring` fork erasing RSA private key material before heap deallocation. |
+
+---
 
 ### Managed Cloud & Free Public STUN
 
-- **[RTCI Cloud](https://cloud.rtci.dev)** — Managed geo-routed TURN/TURNS (`5349`) + SFrame-E2EE WHIP/WHEP SFU with sovereign US/EU region pinning, zero-ghost-billing hard caps, and Bring-Your-Own-Cloud (BYOC) edge mode.
-- **[ReachMyDevice](https://reachmy.dev)** — Turnkey hosted remote desktop, KVM & terminal built on `rtci-access` (free direct P2P/STUN forever; Individual `$9/mo`, Team/MSP `$49/mo`, Platform/OEM `$299+/mo`).
-- **Free public STUN servers** (no account required):
-  - `stun:turn-us.rtci.dev:3478` (Kansas City, USA)
-  - `stun:turn-eu.rtci.dev:3478` (Helsinki, Finland)
+- **[RTCI Cloud (`cloud.rtci.dev`)](https://cloud.rtci.dev)** — Managed geo-routed TURN/TURNS (`5349`) + SFrame-E2EE WHIP/WHEP SFU with sovereign US/EU region pinning, native Linux XDP edge nodes, zero-interruption graceful drain, hard spend caps, and Bring-Your-Own-Cloud (BYOC) edge mode.
+- **[ReachMyDevice (`reachmy.dev`)](https://reachmy.dev)** — Turnkey hosted remote desktop, KVM & terminal built on `rtci-access` (free direct P2P/STUN forever; Individual `$9/mo`, Team/MSP `$49/mo`, Platform/OEM `$299+/mo`).
+- **Free public community STUN servers** (no account required, powered by `rtci-turn`):
+  - `stun:turn-us.rtci.dev:3478` · `stun:turn-us.reachmy.dev:3478` (Kansas City, USA)
+  - `stun:turn-eu.rtci.dev:3478` · `stun:turn-eu.reachmy.dev:3478` (Helsinki, Finland)
+
+---
 
 ### Support Open-Source RTCI — Keep the Lights On
 
-RTCI is built and maintained independently — no VC funding, no paywalled core, and free public US & EU STUN servers running 24/7 alongside continuous multi-browser interop, fuzzing, and Lean 4 verification.
+RTCI is built and maintained independently — no VC funding, no paywalled core, and free public US & EU STUN servers running 24/7 alongside continuous multi-browser interop, 184 fuzz targets, and Lean 4 formal verification.
 
 If `rtci`, `rtci-access`, or our public STUN infrastructure saves you time or powers something you ship, **sponsoring even a small monthly amount directly helps keep the lights on** (servers, CI, signing certificates, and ongoing open-source maintenance):
 
@@ -60,6 +157,7 @@ Work directly with the author (**[Joshua Guyette](https://joshguyette.com)** · 
 
 <p align="center">
   <a href="https://github.com/sponsors/Brainwires"><strong>Sponsor on GitHub</strong></a> &middot;
+  <a href="https://rtci.dev">rtci.dev</a> &middot;
   <a href="https://brainwires.net">brainwires.net</a> &middot;
   <a href="https://joshguyette.com">joshguyette.com</a> &middot;
   <a href="https://github.com/Brainwires">github.com/Brainwires</a> &middot;
