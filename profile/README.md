@@ -45,7 +45,7 @@ flowchart LR
     R3["rtci-ffi v0.7 & rtci-c\n5-Platform Prebuilt FFI"]
   end
 
-  subgraph Core["rtci v1.5.2 — Pure Sans-I/O WebRTC Core (31 Crates)"]
+  subgraph Core["rtci v1.6.0 — Pure Sans-I/O WebRTC Core (31 Crates)"]
     C1["Transport Core\nICE · STUN · TURN · DTLS 1.3 PQ\nSRTP · SFrame · SCTP · SDP/SIP"]
     C2["Edge Servers & Simulation\nrtci-sfu (Dynacast/SVC/Federation)\nrtci-turn (turns:5349) · rtci-whip · rtci-simnet"]
     C3["Media, Broadcast & Fabric\nrtci-video (P010/I444) · rtci-audio (Opus/AEC3)\nrtci-record (LL-HLS) · rtci-ingest · rtci-moq · rtci-terminal"]
@@ -82,10 +82,10 @@ flowchart TB
 
 ```sh
 # Add the core sans-I/O WebRTC engine to any Rust project
-cargo add rtci@1.5.2
+cargo add rtci@1.6.0
 
 # Run the built-in NAT classifier, TURN/mobility probe, SDP inspector & PQ benchmark CLI
-cargo install --git https://github.com/rtci-dev/rtci --tag v1.5.2 --example rtci-cli && rtci-cli doctor
+cargo install --git https://github.com/rtci-dev/rtci --tag v1.6.0 --example rtci-cli && rtci-cli doctor
 
 # Or drop-in replace coturn in one container (native turns:5349 TLS 1.3 hot-reload, zero OpenSSL)
 docker run -d --network host ghcr.io/rtci-dev/rtci-turn:latest --realm turn.example.com --use-auth-secret --static-auth-secret "$TURN_SECRET"
@@ -110,7 +110,7 @@ docker run -d --network host ghcr.io/rtci-dev/rtci-turn:latest --realm turn.exam
 
 | Repository | Version | What It Is |
 | :--- | :--- | :--- |
-| [**`rtci`**](https://github.com/rtci-dev/rtci) | `v1.5.2` | 31-crate sans-I/O pure-Rust WebRTC & real-time stack (MIT / Apache-2.0) — ICE, continuous renomination, DTLS 1.2/1.3 + ML-KEM PQ, SRTP/SFrame/Cryptex, SCTP, TURN/TURNS + RFC 8016 mobility, IPv4/IPv6 eBPF XDP offload, SFU + multi-region federation, WHIP/WHEP, 10-bit HDR10 & 4:4:4 video, SIP/SDES/Voice AI, LL-HLS + PCI-DSS recording, SRT/RTMP/RTSP, `#![no_std]` MoQ, `FlightRecorder`, `rtci-terminal`, `rtci-cli`, and **193 Lean 4 proofs**. |
+| [**`rtci`**](https://github.com/rtci-dev/rtci) | `v1.6.0` | 31-crate sans-I/O pure-Rust WebRTC & real-time stack (MIT / Apache-2.0) — ICE, continuous renomination, DTLS 1.2/1.3 + ML-KEM PQ, SRTP/SFrame/Cryptex, SCTP, TURN/TURNS + RFC 8016 mobility, IPv4/IPv6 eBPF XDP offload, SFU + multi-region federation, WHIP/WHEP, 10-bit HDR10 & 4:4:4 video, SIP/SDES/Voice AI, LL-HLS + PCI-DSS recording, SRT/RTMP/RTSP, `#![no_std]` MoQ, `FlightRecorder`, `rtci-terminal`, `rtci-cli`, and **193 Lean 4 proofs**. |
 | [**`rtci-access`**](https://github.com/rtci-dev/rtci-access) | `v0.14.0` | Self-hostable, end-to-end encrypted remote desktop, KVM-over-IP & remote terminal for **macOS, Linux & Windows** (4:4:4 Sharp Text, 10-bit HDR10, 1-click virtual displays, scrubbed `FlightRecorder` diagnostics, signed 5-platform releases). Powers [reachmy.dev](https://reachmy.dev). |
 | [**`chromium-rtci`**](https://github.com/rtci-dev/chromium-rtci) | `v162.0.8225.0-rtci.3` | Brave-style Chromium 162 patch overlay & signed macOS demo browser swapping C++ `libwebrtc` inside the real OS Seatbelt sandbox for pure-Rust `rtci` (DTLS 1.3 + `X25519MLKEM768`, 0.50 ms RTT). |
 | [**`rtci-host`**](https://github.com/rtci-dev/rtci-host) | `v0.11.0` | Async Tokio host I/O runtime, socket drivers, and media integration layer for browser embedders and JS runtimes. |
