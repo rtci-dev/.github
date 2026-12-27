@@ -123,6 +123,14 @@ docker run -d --network host ghcr.io/rtci-dev/rtci-turn:latest --realm turn.exam
 
 ---
 
+### Engineering Deep Dives ([rtci.dev/blog](https://rtci.dev/blog) · [RSS](https://rtci.dev/blog/feed.xml))
+
+- [**Replacing `coturn` in Pure Rust (+37% Faster) and Offloading TURN to Native Linux XDP at 4.82 Gbps**](https://rtci.dev/blog/ebpf-xdp-turn-replacing-coturn) — Head-to-head `coturn` benchmarks (`10.1×` less RAM), in-kernel `RATE_LIMITS` `max_bps` policing & `ROUTE_STATS` metering, a real least-privilege `CAP_BPF` Spectre v1 verifier catch, and live trans-Atlantic `99.93%` native XDP soak numbers.
+- [**193 Lean 4 Theorems + a Differential Oracle on a Rust WebRTC Stack (and the 9 Bugs Our Audit & Fuzzer Actually Caught)**](https://rtci.dev/blog/lean4-oracle-and-9-bugs) — What belongs in Rust enums vs. Lean 4, wiring all 17/17 modules into `rtci-oracle`, and the 9 concrete bugs caught across our codebase.
+- [**Swapping Out C++ `libwebrtc` Inside Sandboxed Chromium 162 for Pure-Rust `rtci`**](https://rtci.dev/blog/swapping-libwebrtc-in-chromium-162) — A 4-file Blink seam keeping Seatbelt sandboxing & Mojo `P2PSocketManager` intact (`2.26×` faster call setup, `1.94×` DataChannel throughput, dead-stripped `libwebrtc`).
+
+---
+
 ### Managed Cloud & Free Public STUN
 
 - **[RTCI Cloud (`cloud.rtci.dev`)](https://cloud.rtci.dev)** — Managed geo-routed TURN/TURNS (`5349`) + SFrame-E2EE WHIP/WHEP SFU with sovereign US/EU region pinning, native Linux XDP edge nodes, zero-interruption graceful drain, hard spend caps, and Bring-Your-Own-Cloud (BYOC) edge mode.
