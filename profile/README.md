@@ -158,7 +158,7 @@ Need help replacing `libwebrtc`, deploying a CNSA 2.0 / FIPS 140-3 WebRTC pipeli
 
 Work directly with the author (**[Joshua Guyette](https://joshguyette.com)** · **[Brainwires](https://brainwires.net)**):
 
-- **Federal & Defense Commercial Licensing (`rtci-gov`)** — instant self-serve commercial waiver of `AGPL-3.0-only` + signed CISA Self-Attestation PDF: [**Federal Contractor ($10,000/yr)**](https://buy.stripe.com/14AcN6dnQ3OU3Bl4qhcQU00) &middot; [**Defense Prime / Multi-Program OEM ($35,000/yr)**](https://buy.stripe.com/cNi7sM3Ng0CI9ZJ6ypcQU01) (or PO/ACH via `josh@brainwires.net`).
+- **Federal & Defense Commercial Licensing (`rtci-gov`)** — instant self-serve commercial waiver of `AGPL-3.0-only` + signed CISA Self-Attestation PDF (ACH or Card): [**Federal Contractor ($10,000/yr)**](https://buy.stripe.com/00w14obfI5X2dbVf4VcQU03) &middot; [**Defense Prime / Multi-Program OEM ($35,000/yr)**](https://buy.stripe.com/7sYbJ25Vo5X27RBe0RcQU02) (or direct ACH/Wire/PO via `josh@brainwires.net`).
 - **Paid Integration & Architecture Sprints** — fixed-scope Rust / WebRTC / FFI / eBPF integration and performance tuning.
 - **Commercial Support Retainers** — direct author access, priority fixes, and upgrade guidance for teams shipping `rtci` in production.
 - **BYOC Edge & White-Label OEM KVM** — turnkey deployment of `rtci-edge` or ReachMyDevice inside your own VPC or customer portal.
