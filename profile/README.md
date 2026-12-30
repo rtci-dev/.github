@@ -43,12 +43,12 @@ flowchart LR
     R1["rtci-stream-driver\nTokio · smol · mio ShardPool"]
     R2["rtci-host v0.12\nSocket & Timer Host"]
     R3["rtci-ffi v0.7 & rtci-c\n5-Platform Prebuilt FFI + FIPS/CNSA"]
-    R4["rtci-gov v0.1\nDoD PKI CRL/OCSP · NIST 800-53 SIEM · CBOM"]
+    R4["rtci-gov v0.2\nMulti-Tier DoD PKI · RFC 5280 · NIST 800-53 SIEM · CBOM"]
   end
 
-  subgraph Core["rtci v1.7.0 — Pure Sans-I/O WebRTC Core (31 Crates)"]
+  subgraph Core["rtci v1.7.1 — Pure Sans-I/O WebRTC Core (31 Crates)"]
     C1["Transport Core\nICE · STUN · TURN · DTLS 1.3 Pure ML-KEM-1024\nML-DSA-87 · FIPS 140-3 · SRTP · SFrame · SCTP"]
-    C2["Edge Servers & Simulation\nrtci-sfu (Dynacast/SVC/Federation)\nrtci-turn (turns:5349 mTLS / SHA-256) · rtci-whip · rtci-simnet"]
+    C2["Edge Servers & Simulation\nrtci-sfu (Dynacast/SVC/Federation)\nrtci-turn (turns:5349 mTLS+CRL / SHA-256) · rtci-whip · rtci-simnet"]
     C3["Media, Broadcast & Fabric\nrtci-video (P010/I444) · rtci-audio (Opus/AEC3)\nrtci-record (LL-HLS) · rtci-ingest · rtci-moq · rtci-terminal"]
   end
 
@@ -73,7 +73,7 @@ flowchart TB
     V1["1. Type Safety\n24/31 forbid(unsafe_code)\nData-carrying enum typestates"] --> V2["2. Lean 4 Formal Proofs\n17/17 modules · 193 theorems\n0 sorry · 0 custom axioms"]
     V2 --> V3["3. rtci-oracle Differential CI\n150,000+ randomized ops\n12 crates + live PC trace monitor"]
     V3 --> V4["4. Fuzzing & Sanitizers\n184 libFuzzer targets (21 crates)\n30/30 ASan+LSan · TSan · Miri · 17 Kani"]
-    V4 --> V5["5. Interop, CVE & Key-Residue Gate\n9,234 tests · 52 CVE tests · 6 real browsers\nCycloneDX 1.6 CBOM · SLSA v1 Provenance"]
+    V4 --> V5["5. Interop, CVE & Key-Residue Gate\n9,235 tests · 52 CVE tests · 6 real browsers\nCycloneDX CBOM + VEX · SHA384SUMS · SLSA v1"]
   end
 ```
 
@@ -83,10 +83,10 @@ flowchart TB
 
 ```sh
 # Add the core sans-I/O WebRTC engine to any Rust project
-cargo add rtci@1.7.0
+cargo add rtci@1.7.1
 
 # Run the built-in NAT classifier, TURN/mobility probe, SDP inspector & PQ benchmark CLI
-cargo install --git https://github.com/rtci-dev/rtci --tag v1.7.0 --example rtci-cli && rtci-cli doctor
+cargo install --git https://github.com/rtci-dev/rtci --tag v1.7.1 --example rtci-cli && rtci-cli doctor
 
 # Or drop-in replace coturn in one container (native turns:5349 TLS 1.3 hot-reload, zero OpenSSL)
 docker run -d --network host ghcr.io/rtci-dev/rtci-turn:latest --realm turn.example.com --use-auth-secret --static-auth-secret "$TURN_SECRET"
@@ -103,7 +103,7 @@ docker run -d --network host ghcr.io/rtci-dev/rtci-turn:latest --realm turn.exam
 | **Post-quantum handshake (`X25519MLKEM768`)** | **1.53 ms p50** (`0.50 ms` DC RTT in Chromium) | DTLS 1.3 + ML-KEM default; verified against Chromium & Firefox |
 | **TURN relay (`rtci-turn` & `rtci-turn-ebpf`)** | **1,622 Mbit/s** userspace · **4.82 Gbit/s** XDP | **+37% faster** & **10.1× less RAM** than `coturn`; 0% userspace CPU in XDP |
 | **Live SFU (`rtci-sfu` `ShardSfuHost`)** | **1.16 ms p99** · **33.5 MiB RSS** | Beats C++ `mediasoup` & Go `LiveKit` in same-host 3-way SFU benchmarks |
-| **Formal & security assurance** | **193 Lean 4 theorems** · **184 fuzzers** · **9,234 tests** | **17/17** modules in `rtci-oracle` · **30/30** ASan+LSan · **52 CVE tests** · [Audit Packet `#114`](https://rtci.dev/docs/security) |
+| **Formal & security assurance** | **193 Lean 4 theorems** · **184 fuzzers** · **9,235 tests** | **17/17** modules in `rtci-oracle` · **30/30** ASan+LSan · **52 CVE tests** · [Audit Packet `#114`](https://rtci.dev/docs/security) |
 
 ---
 
@@ -111,8 +111,8 @@ docker run -d --network host ghcr.io/rtci-dev/rtci-turn:latest --realm turn.exam
 
 | Repository | Version | What It Is |
 | :--- | :--- | :--- |
-| [**`rtci`**](https://github.com/rtci-dev/rtci) | `v1.7.0` | 31-crate sans-I/O pure-Rust WebRTC & real-time stack (MIT / Apache-2.0) — ICE, continuous renomination, DTLS 1.2/1.3 + pure FIPS 203 `ML-KEM-1024` (`0x0202`) & `ML-DSA-87`, fail-closed FIPS 140-3 guard, SRTP/SFrame/Cryptex, SCTP, TURN/TURNS mTLS + SHA-256-only + RFC 8016 mobility, IPv4/IPv6 eBPF XDP offload, SFU + multi-region federation, WHIP/WHEP, 10-bit HDR10 & 4:4:4 video, SIP/SDES/Voice AI, LL-HLS + PCI-DSS recording, SRT/RTMP/RTSP, `#![no_std]` MoQ, `FlightRecorder`, `rtci-terminal`, `rtci-cli`, CycloneDX 1.6 CBOM, and **193 Lean 4 proofs**. |
-| [**`rtci-gov`**](https://github.com/rtci-dev/rtci-gov) | `v0.1.0` | Federal, defense & regulated compliance pack (`AGPL-3.0-only OR Commercial` — $10k/company/yr micro-purchase tier): 1-call `FederalProfile` (CNSA 2.0 Pure PQC / Hybrid / FedRAMP High), `DodPkiVerifier` (X.509 CA + signed CRL freshness + OCSP), NIST SP 800-53 SHA-384 hash-chained SIEM `AuditTrail`, runtime CycloneDX 1.6 CBOM exporter, and CISA / SCIF ATO templates. |
+| [**`rtci`**](https://github.com/rtci-dev/rtci) | `v1.7.1` | 31-crate sans-I/O pure-Rust WebRTC & real-time stack (MIT / Apache-2.0) — ICE, continuous renomination, DTLS 1.2/1.3 + pure FIPS 203 `ML-KEM-1024` (`0x0202`) & `ML-DSA-87`, fail-closed FIPS 140-3 guard, SRTP/SFrame/Cryptex, SCTP, TURN/TURNS strict CNSA 2.0 mTLS + CRL + SHA-256-only + RFC 8016 mobility, IPv4/IPv6 eBPF XDP offload, SFU + multi-region federation, WHIP/WHEP, 10-bit HDR10 & 4:4:4 video, SIP/SDES/Voice AI, LL-HLS + PCI-DSS recording, SRT/RTMP/RTSP, `#![no_std]` MoQ, `FlightRecorder`, `rtci-terminal`, `rtci-cli`, CycloneDX 1.6 CBOM + VEX, `SHA384SUMS`, and **193 Lean 4 proofs**. |
+| [**`rtci-gov`**](https://github.com/rtci-dev/rtci-gov) | `v0.2.0` | Federal, defense & regulated compliance pack (`AGPL-3.0-only OR Commercial` — $10k/company/yr micro-purchase tier): 1-call `FederalProfile` (CNSA 2.0 Pure PQC / Hybrid / FedRAMP High / SCIF Relay-Only / SHA-256 TURN client), multi-tier `DodPkiVerifier` (Root→Intermediate→Leaf, RFC 5280 constraints, CNSA 2.0 SPKI, CRL/OCSP, 1-call DTLS callback), restart-resumable NIST SP 800-53 SHA-384 SIEM `AuditTrail`, runtime CycloneDX 1.6 CBOM exporter, FIPS 140-3 CI, and CISA / SCIF ATO templates. |
 | [**`rtci-access`**](https://github.com/rtci-dev/rtci-access) | `v0.14.1` | Self-hostable, end-to-end encrypted remote desktop, KVM-over-IP & remote terminal for **macOS, Linux & Windows** (4:4:4 Sharp Text, 10-bit HDR10, RFC 4588 RTX, 1-click virtual displays, scrubbed `FlightRecorder` diagnostics, signed 5-platform releases). Powers [reachmy.dev](https://reachmy.dev). |
 | [**`chromium-rtci`**](https://github.com/rtci-dev/chromium-rtci) | `v162.0.8225.0-rtci.3` | Brave-style Chromium 162 patch overlay & signed macOS demo browser swapping C++ `libwebrtc` inside the real OS Seatbelt sandbox for pure-Rust `rtci` (DTLS 1.3 + `X25519MLKEM768`, 0.50 ms RTT). |
 | [**`rtci-host`**](https://github.com/rtci-dev/rtci-host) | `v0.12.0` | Async Tokio host I/O runtime, socket drivers, and media integration layer for browser embedders and JS runtimes. |
